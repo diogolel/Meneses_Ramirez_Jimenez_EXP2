@@ -40,18 +40,39 @@ public partial class GestorVideojuegos
     }
     public int BusquedaBinaria(string titulo)
     {
+        if (string.IsNullOrEmpty(titulo) || JuegosDisponibles.Count == 0)
+            return -1;
+
         var copia = new List<Videojuego>(JuegosDisponibles);
-        copia.Sort((a, b) => string.Compare(a.Titulo, b.Titulo,
-        StringComparison.OrdinalIgnoreCase));
+        QuickSortPorTitulo(copia, 0, copia.Count - 1);
+
         int ini = 0, fin = copia.Count - 1;
         while (ini <= fin)
         {
             int medio = (ini + fin) / 2;
             int comp = string.Compare(titulo, copia[medio].Titulo,
-            StringComparison.OrdinalIgnoreCase);
+                StringComparison.OrdinalIgnoreCase);
             if (comp == 0) return JuegosDisponibles.IndexOf(copia[medio]);
             if (comp < 0) fin = medio - 1; else ini = medio + 1;
         }
         return -1;
+    }
+
+    private void QuickSortPorTitulo(List<Videojuego> lista, int ini, int fin)
+    {
+        if (ini >= fin) return;
+        string pivote = lista[fin].Titulo;
+        int i = ini - 1;
+        for (int j = ini; j < fin; j++)
+        {
+            if (string.Compare(lista[j].Titulo, pivote, StringComparison.OrdinalIgnoreCase) <= 0)
+            {
+                i++;
+                (lista[i], lista[j]) = (lista[j], lista[i]);
+            }
+        }
+        (lista[i + 1], lista[fin]) = (lista[fin], lista[i + 1]);
+        QuickSortPorTitulo(lista, ini, i);
+        QuickSortPorTitulo(lista, i + 2, fin);
     }
 }
