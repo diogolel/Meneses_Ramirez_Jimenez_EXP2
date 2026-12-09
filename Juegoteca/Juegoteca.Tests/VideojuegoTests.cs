@@ -24,4 +24,18 @@ public class VideojuegoTests
     {
         Assert.Throws<ArgumentException>(() => new Videojuego("Hades", "Studio", horas));
     }
+
+    [Fact]
+    public void Videojuego_ComoIVideojuego_ExponeMismasPropiedades()
+    {
+        var juego = new Videojuego("Hades", "Supergiant", 25);
+
+        IVideojuego interfaz = juego;
+
+        Assert.IsAssignableFrom<IVideojuego>(juego);
+        Assert.Equal(juego.Titulo, interfaz.Titulo);
+        Assert.Equal(juego.Estudio, interfaz.Estudio);
+        Assert.Equal(juego.HorasJuego, interfaz.HorasJuego);
+        Assert.Equal(juego.ToString(), interfaz.ToString());
+    }
 }
