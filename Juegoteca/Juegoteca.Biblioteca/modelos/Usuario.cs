@@ -37,12 +37,28 @@ public class Usuario
         foreach (var c in Colecciones) total += c.Value.Count;
         return total;
     }
-    public void MostrarColecciones()
+public void MostrarColecciones()
     {
-        if (Colecciones.Count == 0) { Console.WriteLine("Vacío"); return; }
+        if (Colecciones.Count == 0)
+        {
+            Console.WriteLine("Vacío");
+            return;
+        }
+
         foreach (var c in Colecciones)
         {
-            Console.WriteLine($"{c.Key} ({c.Value.Count})");
+            Console.WriteLine($"{c.Key} ({c.Value.Count} juegos):");
+            if (c.Value.Count == 0)
+            {
+                Console.WriteLine("  (Sin juegos)");
+            }
+            else
+            {
+                foreach (var juego in c.Value)
+                {
+                    Console.WriteLine($"  - {juego.ToString()}");
+                }
+            }
         }
     }
 }
